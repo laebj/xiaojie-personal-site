@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { imagePath, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: imagePath("/images/og.jpg"),
+        url: "/images/og.jpg",
         width: 1200,
         height: 630,
         alt: siteConfig.title
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [imagePath("/images/og.jpg")]
+    images: ["/images/og.jpg"]
   },
   alternates: {
     canonical: "/"
@@ -46,7 +46,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d)}catch(e){}"
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

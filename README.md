@@ -15,11 +15,35 @@ npm run dev
 
 - 首页内容：`components/HomePage.tsx`
 - 导航和站点信息：`lib/site.ts`
-- 博客文章：`content/posts.ts`
+- 博客文章：`content/blog/*.md`
 - 图片资产：`public/images/`，页面中使用 `/images/xxx.jpg`
 - SEO、Open Graph、字体：`app/layout.tsx`
 - 站点地图：`app/sitemap.ts`
 - robots：`app/robots.ts`
+
+## 写一篇博客
+
+在 `content/blog/` 新建一个 Markdown 文件，例如 `my-new-post.md`：
+
+```md
+---
+title: "文章标题"
+description: "文章摘要"
+date: "2026-05-24"
+category: "AI 工作流"
+image: "/images/blog-ai.jpg"
+tags: ["AI", "写作"]
+---
+
+这里开始写正文。
+
+## 小标题
+
+- 支持列表
+- 支持引用
+```
+
+文件名会自动成为文章地址：`/blog/my-new-post`。
 
 ## 真实网页地址
 

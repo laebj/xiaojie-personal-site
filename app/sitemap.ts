@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/content/posts";
+import { getAllPosts } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getAllPosts();
   const routes = ["", "/blog"].map((route) => ({
     url: `${siteConfig.url}${route}`,
     lastModified: new Date(),

@@ -8,7 +8,7 @@ import {
   Sparkles,
   TrendingUp
 } from "lucide-react";
-import { posts } from "@/content/posts";
+import { getAllPosts } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { HeroVisual } from "@/components/HeroVisual";
@@ -62,8 +62,10 @@ const projects = [
 ];
 
 export function HomePage() {
+  const posts = getAllPosts();
+
   return (
-    <div className="min-h-screen bg-paper">
+    <div className="min-h-screen bg-paper dark:bg-[#080808] dark:text-white">
       <Header />
       <main id="home" className="pt-24">
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 sm:py-20 lg:grid-cols-[1.02fr_0.98fr] lg:py-24">
@@ -220,9 +222,11 @@ export function HomePage() {
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-rust">
                 Blog
               </p>
-              <h2 className="mt-3 text-3xl font-black">最新文章</h2>
+              <h2 className="mt-3 text-3xl font-black dark:text-white">
+                最新文章
+              </h2>
             </div>
-            <Link href="/blog" className="font-semibold text-ocean">
+            <Link href="/blog" className="font-semibold text-ocean dark:text-white/70">
               全部文章
             </Link>
           </div>

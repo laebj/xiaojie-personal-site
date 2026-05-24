@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Brain, FileText, Layers, Wallet } from "lucide-react";
+import { imagePath } from "@/lib/site";
 
 const steps = [
   { icon: Brain, text: "用 AI 提高生产力" },
@@ -12,7 +13,7 @@ export function HeroVisual() {
   return (
     <div className="relative min-h-[440px] overflow-hidden rounded-[28px] border border-ink/10 bg-[#efece5] p-4 shadow-soft sm:p-5">
       <Image
-        src="/images/hero-workspace.jpg"
+        src={imagePath("/images/hero-workspace.jpg")}
         alt="AI 工作流视觉图"
         fill
         priority

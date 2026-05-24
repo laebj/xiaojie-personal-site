@@ -21,6 +21,14 @@ npm run dev
 - 站点地图：`app/sitemap.ts`
 - robots：`app/robots.ts`
 
+## 真实网页地址
+
+GitHub Pages 部署成功后，网站地址是：
+
+`https://laebj.github.io/xiaojie-personal-site/`
+
+每次推送到 `main` 分支后，GitHub Actions 会自动重新部署。
+
 ## 部署到 Vercel
 
 1. 把项目推送到 GitHub。

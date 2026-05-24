@@ -1,3 +1,5 @@
+import { imagePath } from "@/lib/site";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -19,7 +21,7 @@ export const posts: BlogPost[] = [
     date: "2026-05-24",
     readingTime: "5 分钟",
     category: "AI 工作流",
-    image: "/images/blog-ai.jpg",
+    image: imagePath("/images/blog-ai.jpg"),
     tags: ["AI", "自由职业", "赚钱系统"],
     content: [
       "普通人使用 AI，最容易掉进工具清单的陷阱：收藏很多、试用很多，但真正沉淀下来的能力很少。",
@@ -36,7 +38,7 @@ export const posts: BlogPost[] = [
     date: "2026-05-18",
     readingTime: "4 分钟",
     category: "自由职业",
-    image: "/images/blog-freelance.jpg",
+    image: imagePath("/images/blog-freelance.jpg"),
     tags: ["日常系统", "行动力", "复盘"],
     content: [
       "自由职业最难的地方，不是时间不够，而是时间变得没有边界。一天可以很自由，也可以很快散掉。",
@@ -53,7 +55,7 @@ export const posts: BlogPost[] = [
     date: "2026-05-10",
     readingTime: "6 分钟",
     category: "内容表达",
-    image: "/images/blog-brand.jpg",
+    image: imagePath("/images/blog-brand.jpg"),
     tags: ["个人 IP", "信任", "内容"],
     content: [
       "很多人一提个人 IP，就会先想头像、定位、简介和视觉风格。这些都重要，但它们不是最核心的东西。",

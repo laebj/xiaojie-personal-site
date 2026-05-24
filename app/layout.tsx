@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { siteConfig } from "@/lib/site";
+import { imagePath, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -20,14 +20,19 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     images: [
-      { url: "/images/og.jpg", width: 1200, height: 630, alt: siteConfig.title }
+      {
+        url: imagePath("/images/og.jpg"),
+        width: 1200,
+        height: 630,
+        alt: siteConfig.title
+      }
     ]
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/images/og.jpg"]
+    images: [imagePath("/images/og.jpg")]
   },
   alternates: {
     canonical: "/"
